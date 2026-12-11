@@ -11,8 +11,7 @@ module top
 wire [5:0] count;  
 
 
-wire clk_1Hz;       
-wire btnC_1Hz;     
+wire clk_1Hz;           
 
 `ifndef SYNTHESIS
     assign clk_1Hz = clk;
@@ -20,14 +19,6 @@ wire btnC_1Hz;
     clk_div #(.INPUT_FREQ(100_000_000), .OUTPUT_FREQ(1)) clk_div_1Hz 
     (.iclk(clk) , .rst(btnC) , .oclk(clk_1Hz));
 `endif
-
-initial begin
-`ifndef SYNTHESIS
-    $display("Stopwatch/Timer Frequency set to 100MHz");
-`else
-    $display("Stopwatch/Timer Frequency set to 1Hz");
-`endif
-end
 
 
 seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) , .anode(an), .segs(seg));
