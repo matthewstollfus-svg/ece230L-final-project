@@ -34,12 +34,13 @@ seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) ,
 
 wire [5:0] stopwatch_cnt;
 wire [5:0] timer_cnt;
-assign count = mode ? timer_cnt : stopwatch_cnt;
 
 wire mode   = sw[0];        
 wire run    = sw[1];        
 wire load   = sw[2];        
 wire [5:0] load_value = sw[15:10];      
+
+assign count = mode ? timer_cnt : stopwatch_cnt;
 
 stopwatch stopwatch_inst (
     .clk(clk_1Hz), .rst(btnC), .en(run && !mode), .state(stopwatch_cnt)

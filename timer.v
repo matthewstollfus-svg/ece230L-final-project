@@ -19,10 +19,10 @@ module timer(
     assign next_state = load ? load_value :
                         (en && (state != 6'd0)) ? decremented : state;
 
-    genvar i;
-    generate
-        for (i = 0; i < 6; i = i + 1) begin : counter_bits
-            dff bit_ff(.d(next_state[i]), .clk(clk), .rst(rst), .q(state[i]));
-        end
-    endgenerate
+    dff ff0(.d(next_state[0]), .clk(clk), .rst(rst), .q(state[0]));
+    dff ff1(.d(next_state[1]), .clk(clk), .rst(rst), .q(state[1]));
+    dff ff2(.d(next_state[2]), .clk(clk), .rst(rst), .q(state[2]));
+    dff ff3(.d(next_state[3]), .clk(clk), .rst(rst), .q(state[3]));
+    dff ff4(.d(next_state[4]), .clk(clk), .rst(rst), .q(state[4]));
+    dff ff5(.d(next_state[5]), .clk(clk), .rst(rst), .q(state[5]));
 endmodule
